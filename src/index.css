@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+:root {
+  --stage: #F4A3B8;
+  --glow: rgb(255, 222, 231);
+  --deep: #D97A96;
+  --vignette: #E58AA4;
+  --cream: #FFF5F7;
+  --ink: #4A1B2C;
+  --mark: #C9476E;
+  --text: #4A1B2C;
+  --btn-text: #FFFFFF;
+  --label-bg: #FFF0F3;
+  --label-ink: #7A1F3D;
+  --u: min(calc(100vw / 1440), calc(100vh / 900));
+}
+
+@media (max-width: 820px), (max-aspect-ratio: 4/5) {
+  :root {
+    --u: min(calc(100vw / 390), calc(100vh / 844));
+  }
+}
+
+html {
+  background-color: var(--deep);
+  color: var(--text);
+  font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+  scroll-behavior: auto;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background-color: var(--stage);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-ruqaa,
+.disp {
+  font-family: 'Aref Ruqaa', serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.font-ruqaa-regular {
+  font-family: 'Aref Ruqaa', serif;
+  font-weight: 400;
+}
+
+.font-ui {
+  font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Seamless 3-layer Kumo section stages */
+.kumo-section {
+  position: relative;
+  height: 100vh;
+  min-height: 620px;
+  width: 100%;
+  background-color: var(--stage);
+}
+
+@media (max-width: 820px), (max-aspect-ratio: 4/5) {
+  .kumo-section {
+    min-height: 560px;
+  }
+}
+
+.kumo-bg-hero {
+  background-image:
+    radial-gradient(
+      48% 60% at 50% 46%,
+      rgba(255, 222, 231, 0.95) 0%,
+      rgba(255, 222, 231, 0.55) 30%,
+      transparent 70%
+    ),
+    linear-gradient(
+      90deg,
+      #E58AA4 0%,
+      transparent 24%,
+      transparent 76%,
+      #E58AA4 100%
+    );
+  background-color: var(--stage);
+}
+
+.kumo-bg-s2 {
+  background-image:
+    radial-gradient(
+      44% 62% at 70% 58%,
+      rgba(255, 222, 231, 0.95) 0%,
+      rgba(255, 222, 231, 0.55) 30%,
+      transparent 70%
+    ),
+    linear-gradient(
+      90deg,
+      #E58AA4 0%,
+      transparent 24%,
+      transparent 76%,
+      #E58AA4 100%
+    );
+  background-color: var(--stage);
+}
+
+.kumo-bg-s3 {
+  background-image:
+    radial-gradient(
+      44% 60% at 28% 48%,
+      rgba(255, 222, 231, 0.95) 0%,
+      rgba(255, 222, 231, 0.55) 30%,
+      transparent 70%
+    ),
+    linear-gradient(
+      90deg,
+      #E58AA4 0%,
+      transparent 24%,
+      transparent 76%,
+      #E58AA4 100%
+    );
+  background-color: var(--stage);
+}
+
+.kumo-bg-s4 {
+  background-image:
+    radial-gradient(
+      44% 62% at 70% 55%,
+      rgba(255, 222, 231, 0.95) 0%,
+      rgba(255, 222, 231, 0.55) 30%,
+      transparent 70%
+    ),
+    linear-gradient(
+      90deg,
+      #E58AA4 0%,
+      transparent 24%,
+      transparent 76%,
+      #E58AA4 100%
+    );
+  background-color: var(--stage);
+}
+
+/* Opening stage fade & UI choreography */
+.stagefade {
+  opacity: 0;
+  filter: blur(24px);
+}
+
+.hero-ui-fade {
+  opacity: 0;
+  transition: opacity 0.45s ease-out;
+}
+.hero-ui-fade.is-visible {
+  opacity: 1;
+}
+
+.hero-prop-pop {
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.4s ease-out,
+    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.hero-prop-pop.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-rise {
+  opacity: 0;
+  transform: translateY(calc(40 * var(--u)));
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-rise.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Story section copy reveals */
+.story-reveal-item {
+  opacity: 0;
+  transform: translateY(calc(26 * var(--u)));
+  filter: blur(8px);
+  transition:
+    opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.story-block-visible .story-reveal-item {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+.story-block-visible .story-delay-1 {
+  transition-delay: 0.12s;
+}
+.story-block-visible .story-delay-2 {
+  transition-delay: 0.24s;
+}
+
+/* Floating prop subtle idle drift + shadow */
+.prop-shadow {
+  filter: drop-shadow(0 calc(16 * var(--u)) calc(18 * var(--u)) rgba(120, 30, 60, 0.25));
+}
+
+/* Interactive button spring scale */
+.kumo-btn-scale {
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+.kumo-btn-scale:hover {
+  transform: scale(1.04);
+}
+.kumo-btn-scale:active {
+  transform: scale(0.98);
+}
+
+/* Drag handle cursor */
+.drag-handle {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--deep);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stagefade,
+  .hero-ui-fade,
+  .hero-prop-pop,
+  .hero-rise,
+  .story-reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .kumo-btn-scale:hover {
+    transform: none;
+  }
+}

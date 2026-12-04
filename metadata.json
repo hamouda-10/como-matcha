@@ -1,0 +1,8 @@
+{
+  "name": "كومو — ماتشا لاتيه السحابة",
+  "description": "متجر كومو للماتشا والفراولة لاتيه المثلج بسحابة الكريمة المخفوقة — تجربة تفاعلية ثلاثية الأبعاد وتسوق مباشر بالجنيه المصري مع خيارات دفع محلية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
